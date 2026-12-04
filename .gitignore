@@ -31,3 +31,5 @@ dist/
 *.log
 supabase/.temp/
 
+
+dev-dist/
