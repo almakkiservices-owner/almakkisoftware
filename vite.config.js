@@ -3,18 +3,18 @@ import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
-    devtools: {
-        apply: "serve",
-    },
-
     plugins: [
         react(),
 
         VitePWA({
-            devOptions: {
-                enabled: true
-            },
             registerType: "autoUpdate",
+            injectRegister: null,
+            filename: "sw.js",
+            scope: "/",
+
+            devOptions: {
+                enabled: false
+            },
 
             includeAssets: [
                 "logo.png",
@@ -53,6 +53,8 @@ export default defineConfig({
             workbox: {
                 importScripts: ["/push-worker.js"],
                 cleanupOutdatedCaches: true,
+                skipWaiting: true,
+                clientsClaim: true,
                 globPatterns: [
                     "**/*.{js,css,html,ico,png,svg,woff2}"
                 ]
@@ -60,5 +62,3 @@ export default defineConfig({
         })
     ]
 });
-
-
