@@ -3733,3 +3733,78 @@ button:disabled {
     opacity: 0.6;
 }
 
+
+/* Al Makki Notification Preferences */
+
+.notification-preferences {
+    background: #ffffff;
+    border: 1px solid #e2e8e4;
+    border-left: 4px solid #d4af37;
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 20px;
+    max-width: 650px;
+}
+
+.notification-preferences h3 {
+    color: #075032;
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+.notification-preferences label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    gap: 15px;
+    color: #075032;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.notification-preferences input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 48px;
+    height: 27px;
+    min-width: 48px;
+    background: #cbd5d1;
+    border-radius: 30px;
+    position: relative;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+}
+
+.notification-preferences input[type="checkbox"]::before {
+    content: "";
+    position: absolute;
+    width: 21px;
+    height: 21px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+}
+
+.notification-preferences input[type="checkbox"]:checked {
+    background: #075032;
+}
+
+.notification-preferences input[type="checkbox"]:checked::before {
+    transform: translateX(21px);
+}
+
+.notification-preferences input[type="checkbox"]:focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 4px;
+}
+
+.notification-preferences p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+

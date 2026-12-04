@@ -12,7 +12,7 @@
             data.title || "Al Makki",
             {
                 body: data.body || "You have a new update.",
-                icon: "/icon-192.png",
+                icon: "/logo.png?v=2",
                 badge: "/favicon-32x32.png",
 
                 vibrate: [200, 100, 200],
@@ -62,3 +62,4 @@ self.addEventListener("notificationclick", event => {
         })
     );
 });
+
