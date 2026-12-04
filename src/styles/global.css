@@ -3894,3 +3894,26 @@ button:disabled {
     font-size: 13px;
 }
 
+
+.sidebar-install-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 15px;
+    padding: 13px;
+    width: calc(100% - 30px);
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    background: #075032;
+    color: #d4af37;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sidebar-install-button:hover {
+    background: #09613d;
+    color: white;
+}
+

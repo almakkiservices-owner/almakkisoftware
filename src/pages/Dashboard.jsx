@@ -1,4 +1,5 @@
-﻿import EnableNotifications from "../components/EnableNotifications";
+﻿import { Download } from "lucide-react";
+import EnableNotifications from "../components/EnableNotifications";
 import BrandLogo from "../components/BrandLogo";
 import { lazy, Suspense } from "react";
 const PrivateChat = lazy(() => import("../components/PrivateChat"));
@@ -88,6 +89,21 @@ export default function Dashboard() {
                         </button>
                     ))}
                 </nav>
+
+                                {!(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) && (
+                    <button
+                        className="sidebar-install-button"
+                        onClick={() => {
+                            setMenuOpen(false);
+                            window.dispatchEvent(
+                                new Event("almakki-open-install")
+                            );
+                        }}
+                    >
+                        <Download size={20}/>
+                        Install App
+                    </button>
+                )}
 
                 <EnableNotifications/><button
                     className="logout-button"
@@ -182,6 +198,7 @@ export default function Dashboard() {
         </div>
     );
 }
+
 
 
 

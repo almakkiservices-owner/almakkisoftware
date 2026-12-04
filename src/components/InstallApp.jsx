@@ -52,6 +52,19 @@ export default function InstallApp() {
             appInstalled
         );
 
+        function openFromMenu() {
+            if (deferredPrompt) {
+                setVisible(true);
+            } else {
+                alert("To install Al Makki, open your browser menu and select Install App or Add to Home Screen, if available.");
+            }
+        }
+
+        window.addEventListener(
+            "almakki-open-install",
+            openFromMenu
+        );
+
         showPopup();
 
         return () => {
@@ -142,3 +155,4 @@ export default function InstallApp() {
         </div>
     );
 }
+
