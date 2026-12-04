@@ -1,4 +1,5 @@
-﻿import { registerSW } from "virtual:pwa-register";
+﻿import InstallApp from "./components/InstallApp";
+import { registerSW } from "virtual:pwa-register";
 
 registerSW({
     immediate: true,
@@ -57,9 +58,11 @@ export default function App() {
     return (
         <AuthProvider>
             <Application/>
+            <InstallApp/>
             <Toaster position="top-center"/>
         </AuthProvider>
     );
 }
+
 
 
