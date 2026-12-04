@@ -3685,3 +3685,51 @@ button:disabled {
     cursor: wait;
 }
 
+
+.notification-diagnostic {
+    margin: 12px;
+    padding: 15px;
+    background: #ffffff;
+    color: #075032;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.notification-diagnostic h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #075032;
+}
+
+.notification-status {
+    padding: 7px 0;
+    border-bottom: 1px solid #eeeeee;
+    overflow-wrap: anywhere;
+}
+
+.notification-error {
+    padding: 10px;
+    margin-top: 10px;
+    background: #fff1f1;
+    color: #b91c1c;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+
+.notification-enable {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: #075032;
+    color: white;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.notification-enable:disabled {
+    opacity: 0.6;
+}
+
