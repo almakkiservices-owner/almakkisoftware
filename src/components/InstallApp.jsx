@@ -9,76 +9,45 @@ window.addEventListener("beforeinstallprompt", event => {
     window.dispatchEvent(new Event("almakki-install-ready"));
 });
 
+function isStandalone() {
+    return window.matchMedia("(display-mode: standalone)").matches ||
+        navigator.standalone === true;
+}
+
 export default function InstallApp() {
     const [visible, setVisible] = useState(false);
-    const [installed, setInstalled] = useState(false);
+    const [available, setAvailable] = useState(!!deferredPrompt);
+    const [installed, setInstalled] = useState(isStandalone);
 
     useEffect(() => {
-        const standalone =
-            window.matchMedia("(display-mode: standalone)").matches ||
-            window.navigator.standalone === true;
+        if (isStandalone()) return;
 
-        if (standalone) {
-            setInstalled(true);
-            return;
+        function openPopup() {
+            setAvailable(!!deferredPrompt);
+            setVisible(true);
         }
 
-        let timer;
-
-        function showPopup() {
-            clearTimeout(timer);
-
-            if (deferredPrompt) {
-                timer = setTimeout(() => {
-                    setVisible(true);
-                }, 2000);
-            }
+        function ready() {
+            setAvailable(true);
         }
 
         function appInstalled() {
             deferredPrompt = null;
-            clearTimeout(timer);
             setInstalled(true);
             setVisible(false);
         }
 
-        window.addEventListener(
-            "almakki-install-ready",
-            showPopup
-        );
+        const timer = setTimeout(openPopup, 2500);
 
-        window.addEventListener(
-            "appinstalled",
-            appInstalled
-        );
-
-        function openFromMenu() {
-            if (deferredPrompt) {
-                setVisible(true);
-            } else {
-                alert("To install Al Makki, open your browser menu and select Install App or Add to Home Screen, if available.");
-            }
-        }
-
-        window.addEventListener(
-            "almakki-open-install",
-            openFromMenu
-        );
-
-        showPopup();
+        window.addEventListener("almakki-open-install", openPopup);
+        window.addEventListener("almakki-install-ready", ready);
+        window.addEventListener("appinstalled", appInstalled);
 
         return () => {
             clearTimeout(timer);
-
-            window.removeEventListener(
-                "almakki-install-ready",
-                showPopup
-            );
-
-            window.removeEventListener(
-                "appinstalled",
-                appInstalled
-            );
+            window.removeEventListener("almakki-open-install", openPopup);
+            window.removeEventListener("almakki-install-ready", ready);
+            window.removeEventListener("appinstalled", appInstalled);
         };
     }, []);
 
@@ -86,6 +55,7 @@ export default function InstallApp() {
         if (!deferredPrompt) return;
 
         const prompt = deferredPrompt;
+        deferredPrompt = null;
 
         try {
             await prompt.prompt();
@@ -94,31 +64,29 @@ export default function InstallApp() {
 
             if (choice.outcome === "accepted") {
                 setInstalled(true);
+                setVisible(false);
             }
-
         } catch (error) {
             console.error("Installation failed", error);
         } finally {
-            deferredPrompt = null;
-            setVisible(false);
+            setAvailable(false);
         }
     }
 
     if (!visible || installed) return null;
 
+    const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
     return (
         <div className="install-app-overlay">
-            <div
-                className="install-app-popup"
+            <div className="install-app-popup"
                 role="dialog"
-                aria-modal="true"
-                aria-label="Install Al Makki"
-            >
+                aria-label="Install Al Makki">
+
                 <button
                     className="install-app-close"
-                    aria-label="Close installation popup"
-                    onClick={() => setVisible(false)}
-                >
+                    aria-label="Close"
+                    onClick={() => setVisible(false)}>
                     <X size={22}/>
                 </button>
 
@@ -129,30 +97,44 @@ export default function InstallApp() {
                 />
 
                 <h2>Install Al Makki</h2>
-
                 <h4>Products & Services</h4>
 
                 <p>
-                    Install our application for faster access,
-                    instant notifications and a better experience.
+                    Install our application for faster access
+                    and instant notifications.
                 </p>
 
-                <button
-                    className="install-app-button"
-                    onClick={install}
-                >
-                    <Download size={21}/>
-                    Install Application
-                </button>
+                {available ? (
+                    <button
+                        className="install-app-button"
+                        onClick={install}>
+                        <Download size={21}/>
+                        Install Application
+                    </button>
+                ) : (
+                    <div style={{
+                        background: "#eef7f1",
+                        color: "#075032",
+                        padding: "16px",
+                        borderRadius: "12px",
+                        lineHeight: "1.7"
+                    }}>
+                        <strong>Installation Instructions</strong>
+
+                        <p>
+                            {ios
+                                ? "Open Safari, tap Share and select Add to Home Screen."
+                                : "Open your browser menu and select Install App or Add to Home Screen, if available."}
+                        </p>
+                    </div>
+                )}
 
                 <button
                     className="install-app-skip"
-                    onClick={() => setVisible(false)}
-                >
+                    onClick={() => setVisible(false)}>
                     Continue in Browser
                 </button>
             </div>
         </div>
     );
 }
-
