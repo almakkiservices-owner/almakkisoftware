@@ -12,8 +12,16 @@ export function AuthProvider({ children }) {
     useEffect(() => {
         let active = true;
         let version = 0;
+        let loadedUserId = null;
 
         async function loadSession(session) {
+            const nextUserId = session?.user?.id || null;
+
+            if (nextUserId && nextUserId === loadedUserId) {
+                setUser(session.user);
+                return;
+            }
+
             const current = ++version;
             if (!active) return;
 
@@ -21,6 +29,7 @@ export function AuthProvider({ children }) {
             setError("");
             setUser(session?.user || null);
             setProfile(null);
+            loadedUserId = null;
 
             try {
                 if (session?.user) {
@@ -33,6 +42,7 @@ export function AuthProvider({ children }) {
                     if (error) throw error;
 
                     if (active && current === version) {
+                        loadedUserId = session.user.id;
                         setProfile(data);
                     }
                 }
@@ -109,3 +119,4 @@ export function AuthProvider({ children }) {
 export function useAuth() {
     return useContext(AuthContext);
 }
+

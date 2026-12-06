@@ -25,7 +25,7 @@ export async function getAnnouncements() {
         .eq("is_active", true)
         
         .order("created_at", { ascending: false })
-        .limit(200);
+        .limit(20);
 
     if (error) throw error;
 
@@ -113,6 +113,7 @@ export async function deleteAnnouncement(id) {
 
     if (error) throw error;
 }
+
 
 
 

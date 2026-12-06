@@ -66,7 +66,7 @@ export default function PrivateChat() {
                 .select("*")
                 .eq("customer_id", customerId)
                 .order("created_at", { ascending: false })
-                .limit(500);
+                .limit(30);
 
             if (!active) return;
 
@@ -95,7 +95,7 @@ export default function PrivateChat() {
                 return old;
             }
 
-            return [...old, payload.new].slice(-500);
+            return [...old, payload.new].slice(-30);
         });
     })
             .subscribe();
@@ -355,5 +355,6 @@ export default function PrivateChat() {
         </section>
     );
 }
+
 
 

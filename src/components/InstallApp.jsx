@@ -37,7 +37,7 @@ export default function InstallApp() {
             setVisible(false);
         }
 
-        const timer = setTimeout(openPopup, 2500);
+        const timer = null;
 
         window.addEventListener("almakki-open-install", openPopup);
         window.addEventListener("almakki-install-ready", ready);
@@ -138,3 +138,4 @@ export default function InstallApp() {
         </div>
     );
 }
+
